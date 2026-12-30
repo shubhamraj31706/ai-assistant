@@ -5,19 +5,25 @@ import os
 load_dotenv()
 
 client = OpenAI(
-    base_url=os.getenv("BASE_URL"),  #ollama serve
-    api_key=os.getenv("API_KEY")
-)
+        base_url=os.getenv("BASE_URL"),  #ollama serve
+        api_key=os.getenv("API_KEY")
+    )
+    
+while True:
+    user_input = input("\nUser: ")
 
-response = client.chat.completions.create(
-    model=os.getenv("MODEL"),
-    messages=[
-        {
-            "role":"user",
-            "content":"Hello, LLM"
-        }
-    ]
-)
+    if user_input.lower() in ["bye", "quit", "exit"]:
+        break
+    
+    response = client.chat.completions.create(
+        model=os.getenv("MODEL"),
+        messages=[
+            {
+                "role":"user", #other possible roles -> assistant, system
+                "content":user_input
+            }
+        ]
+    )
 
-print("LLM Response")
-print(response.choices[0].message.content) 
+    print("Assistant: "+response.choices[0].message.content)
+    print(response.choices[0].message.role)
